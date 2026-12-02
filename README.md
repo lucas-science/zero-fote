@@ -82,6 +82,8 @@ docs/           website
 
 Edit the code, hit ⟳ in `chrome://extensions`, done.
 
+**Design:** motion and materials are inspired by the [apple-design skill](https://www.ui-skills.com/skills/emilkowalski/apple-design). Changing the UI? It's a good reference.
+
 If Zéro Fôte saves you from a "your welcome", leave a ⭐
 
 ## License

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Zéro Fôte</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="onboarding.css">
+  <script src="../shared/theme.js"></script>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><i></i><i></i></div>
+
+  <header class="top">
+    <div class="brand"><img src="../icons/logo.png" alt=""><span>Zéro Fôte</span></div>
+    <ol class="progress" aria-label="Progress">
+      <li class="on"></li><li></li><li></li><li></li>
+    </ol>
+  </header>
+
+  <main class="stage">
+    <section class="step" data-step="welcome" aria-labelledby="t1">
+      <h1 id="t1" class="hero">Say goodbye to <span class="swap"><span class="wrong">mistaks</span><span class="right">mistakes</span></span>.</h1>
+      <p class="lead">Select text, click, fixed.<br>Across the web, powered by Groq.</p>
+      <ul class="chips" aria-label="How it works">
+        <li><span>1</span>Select</li>
+        <li><span>2</span>Click <b>✦ Correct</b></li>
+        <li><span>3</span>Done</li>
+      </ul>
+      <div class="actions">
+        <button class="btn primary big" data-next>Let's go <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+    </section>
+
+    <section class="step" data-step="guide" aria-labelledby="t2" hidden>
+      <h2 id="t2">Get your free key</h2>
+      <p class="lead">Groq has a free tier. It takes 2 minutes.</p>
+      <ol class="cards">
+        <li>
+          <span class="num">1</span>
+          <div><h3>Create your account</h3><p>At <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a>.</p></div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div><h3>Create an API key</h3><p>On the <b>API Keys</b> page of the console.</p></div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div><h3>Copy the whole key</h3><p>You'll paste it in the next step.</p></div>
+        </li>
+      </ol>
+      <div class="actions">
+        <button class="btn plain" data-back>Back</button>
+        <a class="btn" href="https://console.groq.com/keys" target="_blank" rel="noopener">Open Groq console <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L4 12"/></svg></a>
+        <button class="btn primary" data-next>I have my key</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="key" aria-labelledby="t3" hidden>
+      <h2 id="t3">Paste your key here</h2>
+      <p class="lead">We check that it works, live.</p>
+      <div class="keybox" data-state="idle">
+        <input id="key" class="field" type="password" autocomplete="off" spellcheck="false" placeholder="Your Groq API key" aria-describedby="keymsg">
+        <div class="keytools">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="valid" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          <button class="icon" id="eye" type="button" aria-label="Show key"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 10s3-6 8.5-6 8.5 6 8.5 6-3 6-8.5 6-8.5-6-8.5-6z"/><circle cx="10" cy="10" r="2.5"/></svg></button>
+          <button class="btn small" id="paste" type="button">Paste</button>
+        </div>
+      </div>
+      <p id="keymsg" class="keymsg" role="status"></p>
+      <div class="note">
+        <span aria-hidden="true">🔒</span>
+        <p>Your key is stored on your computer and sent only to Groq. Text is sent to Groq only when you run a correction. Pasting your key sends one short test sentence. By default Groq does not retain your text, but logs may be kept for up to 30 days for reliability or abuse checks.</p>
+      </div>
+      <div class="actions">
+        <button class="btn plain" data-back>Back</button>
+        <button class="btn primary" id="toTry" data-next disabled>Continue</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="try" aria-labelledby="t4" hidden>
+      <h2 id="t4"><span class="t-before">Your turn!</span><span class="t-after">You're all set 🎉</span></h2>
+      <p class="lead"><span class="t-before">Select the text below, then click <b>✦ Correct</b>.</span><span class="t-after">Ready for your favorite sites. Happy writing!</span></p>
+      <div class="demo-wrap">
+        <div class="hand" aria-hidden="true">select me <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4c10 0 22 4 30 14M26 18h6v-6"/></svg></div>
+        <div class="demo" id="demo" contenteditable="true" spellcheck="false">I has been wanting too try this extention for months, and its realy usefull!</div>
+      </div>
+      <p class="tip">Tip: you can also right-click, or press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>C</kbd>.</p>
+      <div class="actions">
+        <button class="btn plain" data-back>Back</button>
+        <button class="btn primary" id="finish">Finish</button>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="../content/diff.js"></script>
+  <script src="../content/styles.js"></script>
+  <script src="../content/content.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>

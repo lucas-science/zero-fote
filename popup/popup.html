@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zéro Fôte</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="../shared/theme.js"></script>
+</head>
+<body>
+  <header class="head">
+    <img src="../icons/logo.png" alt="">
+    <h1>Zéro Fôte</h1>
+    <span class="status" id="status"><i></i><span>Ready</span></span>
+  </header>
+
+  <section class="setup" id="setup" hidden>
+    <div class="setup-emoji" aria-hidden="true">🔑</div>
+    <h2>One more step</h2>
+    <p>Add your Groq key to start correcting.</p>
+    <button class="btn primary" id="openSetup">Set up in 2 min</button>
+  </section>
+
+  <section class="editor" id="editor">
+    <div class="box" id="box">
+      <textarea id="input" rows="4" placeholder="Paste or type text to correct…" spellcheck="false"></textarea>
+      <div class="result" id="result" hidden aria-live="polite"></div>
+      <div class="bar">
+        <span class="meta" id="meta"><kbd>Ctrl</kbd><kbd>↵</kbd> to correct</span>
+        <button class="btn ghost small" id="edit" hidden>Edit</button>
+        <button class="btn primary small" id="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c.5 4.9 2.2 9 10.5 10.5-8.3 1.5-10 5.6-10.5 10.5C11.5 17.6 9.8 13.5 1.5 12 9.8 10.5 11.5 6.4 12 1.5z"/></svg><span>Correct</span></button>
+      </div>
+    </div>
+  </section>
+
+  <details class="settings" id="settings">
+    <summary><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>Settings</summary>
+    <div class="rows">
+      <label class="row">
+        <span><b>Pill on selection</b><small>The ✦ Correct button under your text</small></span>
+        <span class="toggle"><input type="checkbox" id="pill"><span></span></span>
+      </label>
+      <div class="row">
+        <span><b>Model</b><small id="modelHint">Sharper, a bit slower</small></span>
+        <div class="seg" id="model" role="radiogroup" aria-label="Model">
+          <button role="radio" data-v="openai/gpt-oss-20b">Fast</button>
+          <button role="radio" data-v="openai/gpt-oss-120b">Precise</button>
+        </div>
+      </div>
+      <div class="row">
+        <span><b>Theme</b></span>
+        <div class="seg" id="theme" role="radiogroup" aria-label="Theme">
+          <button role="radio" data-v="auto">Auto</button>
+          <button role="radio" data-v="light">Light</button>
+          <button role="radio" data-v="dark">Dark</button>
+        </div>
+      </div>
+      <div class="row links">
+        <button class="link" id="changeKey">Change API key</button>
+        <button class="link" id="shortcuts">Shortcut: <kbd id="kbd">Alt+Shift+C</kbd></button>
+      </div>
+    </div>
+  </details>
+
+  <footer class="foot" id="foot"></footer>
+
+  <script src="../content/diff.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

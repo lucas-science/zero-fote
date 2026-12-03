@@ -11,7 +11,7 @@ The AI proofreader that lives in your Chrome, right where you write.
 [![License: MIT](https://img.shields.io/badge/license-MIT-FF5A1F)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest_V3-FF3D7F?logo=googlechrome&logoColor=white)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-12A150)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-7B5CFF)](#contributing)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-7B5CFF?style=flat)](#contributing)
 
 [**Website**](https://lucas-science.github.io/zero-fote/) · [**Install**](#install) · [**Report a bug**](https://github.com/lucas-science/zero-fote/issues)
 

@@ -48,6 +48,22 @@
         </div>
       </div>
       <div class="row">
+        <span><b>Rewrite style</b><small id="rewriteHint">Pick a tone each time</small></span>
+        <select class="pick" id="rewriteStyle" aria-label="Rewrite style">
+          <option value="ask">Ask each time</option>
+          <optgroup label="Pro">
+            <option value="pro:direct">Direct</option>
+            <option value="pro:structured">Structured</option>
+            <option value="pro:short">Short</option>
+          </optgroup>
+          <optgroup label="Friendly">
+            <option value="friendly:warm">Warm</option>
+            <option value="friendly:casual">Casual</option>
+            <option value="friendly:chat">Chat</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="row">
         <span><b>Theme</b></span>
         <div class="seg" id="theme" role="radiogroup" aria-label="Theme">
           <button role="radio" data-v="auto">Auto</button>

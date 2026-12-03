@@ -133,6 +133,16 @@ const setModel = bindSeg("model", "model", (v) => {
 });
 const setTheme = bindSeg("theme", "theme");
 
+const rewrite = $("rewriteStyle");
+function setRewrite(v) {
+  rewrite.value = rewrite.querySelector(`option[value="${v}"]`) ? v : "ask";
+  $("rewriteHint").textContent = rewrite.value === "ask" ? "Pick a tone each time" : "Used on spotless text";
+}
+rewrite.addEventListener("change", () => {
+  setRewrite(rewrite.value);
+  chrome.storage.local.set({ rewriteStyle: rewrite.value });
+});
+
 $("pill").addEventListener("change", (e) => chrome.storage.local.set({ pillEnabled: e.target.checked }));
 
 async function refreshStats() {
@@ -143,8 +153,9 @@ async function refreshStats() {
 }
 
 (async () => {
-  const s = await chrome.storage.local.get({ groqKey: "", model: "openai/gpt-oss-120b", theme: "auto", pillEnabled: true });
+  const s = await chrome.storage.local.get({ groqKey: "", model: "openai/gpt-oss-120b", theme: "auto", pillEnabled: true, rewriteStyle: "ask" });
   $("pill").checked = s.pillEnabled;
+  setRewrite(s.rewriteStyle);
   setModel(s.model);
   setTheme(s.theme);
   if (!s.groqKey) {

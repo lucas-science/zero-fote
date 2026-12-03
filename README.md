@@ -92,6 +92,8 @@ Like a style? Hit ☆ **Always use** to skip the choice next time, or set it in 
 
 An idea, a bug, an improvement? [Issues](https://github.com/lucas-science/zero-fote/issues) and pull requests are welcome.
 
+Start commit messages and PR titles with `feat:`, `fix:` or another [Conventional Commits](https://www.conventionalcommits.org) prefix: each merge into `main` bumps the version and publishes a release with the ready-to-upload ZIP. Details in [CLAUDE.md](CLAUDE.md).
+
 ```
 background.js   Groq calls, context menu, shortcut
 content/        pill, correction card, word-level diff
@@ -99,6 +101,7 @@ onboarding/     welcome page and key setup
 popup/          quick correction and settings
 shared/         colors, fonts, theme
 docs/           website
+scripts/        version bump and ZIP packaging
 ```
 
 Edit the code, hit ⟳ in `chrome://extensions`, done.

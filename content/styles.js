@@ -83,6 +83,12 @@ globalThis.ZF_STYLES = `
   font-size: 14px;
   line-height: 1.5;
 }
+.card { display: flex; flex-direction: column; }
+.card > .head { flex: none; }
+.body { display: flex; flex-direction: column; min-height: 0; }
+.body > * { flex: none; }
+.body > .text { flex: 0 1 auto; min-height: 48px; }
+.card.docked { transition: top 420ms var(--spring), left 420ms var(--spring); }
 .card.out { animation: card-out 160ms ease-in forwards; pointer-events: none; }
 @keyframes card-in {
   from { opacity: 0; transform: scale(0.88); filter: blur(8px); }
@@ -243,11 +249,89 @@ globalThis.ZF_STYLES = `
 .state p { font-size: 13px; color: var(--text-2); margin-top: 2px; }
 .state .btn { margin-top: 10px; }
 
+.tones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.state .tones .btn { margin-top: 0; }
+.tones-label { font-size: 12.5px; font-weight: 600; color: var(--text-2); margin-right: 2px; }
+
+.btn.chip {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 12.5px;
+}
+.btn.chip:hover { background: var(--soft-hover); }
+.btn.chip[aria-checked="true"] {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(255, 90, 31, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn.link {
+  height: 30px;
+  padding: 0 6px;
+  background: none;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.btn.link:hover { color: var(--text); }
+.btn.star { margin-left: -6px; }
+.btn.star svg { width: 13px; height: 13px; transition: transform 300ms var(--spring-bounce); }
+.btn.star.on { color: var(--accent); }
+.btn.star.on svg { fill: currentColor; transform: rotate(72deg); }
+
+.rw {
+  display: grid;
+  gap: 10px;
+  padding: 4px 16px 10px;
+}
+.seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--soft);
+}
+.seg-btn {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 100ms ease-out;
+}
+.seg-btn:active { transform: scale(0.97); }
+.seg-btn:focus-visible { outline: 3px solid rgba(255, 90, 31, 0.4); outline-offset: 1px; }
+.seg-btn[aria-checked="true"] {
+  background: var(--surface-solid);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 1px var(--ring);
+}
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.text.swap { animation: swap 180ms ease-out; }
+@keyframes swap { from { opacity: 0.2; } }
+
 .hint { padding: 4px 16px 16px; color: var(--text-2); font-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) {
   .pill, .card, .ins, .emoji { animation: fade-in 200ms ease backwards; }
   .pill.out, .card.out { animation: fade-out-plain 150ms ease forwards; }
+  .text.swap { animation: none; }
+  .card.docked { transition: none; }
+  .btn.star svg { transition: none; }
   .text.loading { animation: none; color: var(--text-2); background: none; }
   .pill svg, .pill:hover svg { transition: none; transform: none; }
 }
@@ -260,5 +344,6 @@ globalThis.ZF_STYLES = `
 @media (prefers-contrast: more) {
   .card { background: var(--surface-solid); box-shadow: 0 0 0 2px var(--text); }
   .del { opacity: 1; }
+  .seg-btn[aria-checked="true"], .btn.chip[aria-checked="true"] { box-shadow: 0 0 0 2px var(--text); }
 }
 `;

@@ -25,8 +25,27 @@ The AI proofreader that lives in your Chrome, right where you write.
 - **See what changes**: every correction is shown word by word.
 - **Replace in place** in editable fields, with `Ctrl+Z` to undo.
 - **Keep your voice**: the AI is told to correct, not to rephrase.
+- **Change the tone**: when your text is spotless, try a Pro or Friendly style right in your message.
 - **No subscription**: bring your own [Groq](https://console.groq.com/keys) key, with a free tier available.
 - **Lightweight**: plain JavaScript, no build step, no dependencies.
+
+## Change the tone
+
+No mistakes? Pick **Pro** or **Friendly**, then flip between three styles. Each one is previewed directly in your message, and the card never covers your text.
+
+Changed your mind later? Select the new text again: the same styles come back instantly, without a new request, even if your selection is a bit off.
+
+| Pro | Friendly |
+|---|---|
+| **Direct**: short sentences, one idea each | **Warm**: kind and simple, no emoji |
+| **Structured**: key facts as bullet points | **Casual**: lighter, one emoji at most |
+| **Short**: the request first, nothing more | **Chat**: like a Slack or LinkedIn message |
+
+Like a style? Hit ☆ **Always use** to skip the choice next time, or set it in the popup's settings.
+
+<div align="center">
+<img src="docs/assets/tone.gif" width="720" alt="Demo: a spotless email is rewritten in Pro then Friendly styles, previewed in place, then kept">
+</div>
 
 ## Install
 
@@ -46,6 +65,8 @@ The AI proofreader that lives in your Chrome, right where you write.
 |---|---|
 | Correct | Select text → **✦ Correct**, right-click, or `Alt+Shift+C` |
 | Replace (or copy) | `Enter` |
+| Switch style | `←` `→` |
+| Undo a new tone | `Esc` |
 | Close | `Esc` |
 | Correct pasted text | Extension icon |
 

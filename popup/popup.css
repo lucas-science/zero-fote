@@ -197,6 +197,23 @@ label.row { cursor: pointer; }
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 1px var(--ring);
 }
 
+.pick {
+  flex: none;
+  height: 34px;
+  max-width: 150px;
+  padding: 0 30px 0 12px;
+  border: 0;
+  border-radius: 11px;
+  appearance: none;
+  background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%2378716C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 11px center;
+  color: var(--text);
+  font: 600 12.5px/1 var(--ui);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.pick:hover { background-color: var(--soft-hover); }
+.pick:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
 .links { justify-content: space-between; }
 .link {
   border: 0;
